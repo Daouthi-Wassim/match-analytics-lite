@@ -1,0 +1,24 @@
+.app-header {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.app-header nav {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
