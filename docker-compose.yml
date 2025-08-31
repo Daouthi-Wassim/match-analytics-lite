@@ -2,42 +2,40 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:15-alpine
-    container_name: match-analytics-db
+    image: postgres:15
+    container_name: match_analytics_db
     environment:
-      POSTGRES_DB: matchanalytics
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: match_analytics
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+    networks:
+      - match_analytics_network
 
   backend:
-    build: ./backend
-    container_name: match-analytics-backend
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/matchanalytics
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: match_analytics_backend
     ports:
       - "8080:8080"
     depends_on:
-      postgres:
-        condition: service_healthy
-
-  frontend:
-    build: ./frontend
-    container_name: match-analytics-frontend
-    ports:
-      - "4200:80"
-    depends_on:
-      - backend
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/match_analytics
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+    networks:
+      - match_analytics_network
+    restart: unless-stopped
 
 volumes:
   postgres_data:
+
+networks:
+  match_analytics_network:
+    driver: bridge

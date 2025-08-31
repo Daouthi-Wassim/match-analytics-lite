@@ -1,110 +1,64 @@
-package com.matchanalytics.entity;
+﻿package com.matchanalytics.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "events")
+@Table(name = "event")
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Column(name = "event_type", nullable = false)
-    private String type;
+    @Column(name = "event_type")
+    private String eventType;
     
-    @Column(name = "event_minute", nullable = false)
-    private Integer minute;
+    private Integer timestamp;
     
-    private String description;
+    @Column(name = "x_coordinate")
+    private BigDecimal xCoordinate;
     
-    @Column(name = "position_x")
-    private Double positionX;
+    @Column(name = "y_coordinate")
+    private BigDecimal yCoordinate;
     
-    @Column(name = "position_y")
-    private Double positionY;
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
     
-    @Column(name = "event_timestamp", nullable = false)
-    private LocalDateTime timestamp;
-    
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "match_id")
     private Match match;
     
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "player_id")
     private Player player;
-
+    
+    public Event() {
+        this.createdAt = LocalDateTime.now();
+    }
+    
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public Integer getMinute() {
-        return minute;
-    }
-
-    public void setMinute(Integer minute) {
-        this.minute = minute;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Double getPositionX() {
-        return positionX;
-    }
-
-    public void setPositionX(Double positionX) {
-        this.positionX = positionX;
-    }
-
-    public Double getPositionY() {
-        return positionY;
-    }
-
-    public void setPositionY(Double positionY) {
-        this.positionY = positionY;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
-
-    public Match getMatch() {
-        return match;
-    }
-
-    public void setMatch(Match match) {
-        this.match = match;
-    }
-
-    public Player getPlayer() {
-        return player;
-    }
-
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    
+    public String getEventType() { return eventType; }
+    public void setEventType(String eventType) { this.eventType = eventType; }
+    
+    public Integer getTimestamp() { return timestamp; }
+    public void setTimestamp(Integer timestamp) { this.timestamp = timestamp; }
+    
+    public BigDecimal getXCoordinate() { return xCoordinate; }
+    public void setXCoordinate(BigDecimal xCoordinate) { this.xCoordinate = xCoordinate; }
+    
+    public BigDecimal getYCoordinate() { return yCoordinate; }
+    public void setYCoordinate(BigDecimal yCoordinate) { this.yCoordinate = yCoordinate; }
+    
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    
+    public Match getMatch() { return match; }
+    public void setMatch(Match match) { this.match = match; }
+    
+    public Player getPlayer() { return player; }
+    public void setPlayer(Player player) { this.player = player; }
 }
