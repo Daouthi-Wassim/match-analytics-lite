@@ -1,0 +1,66 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { MatchService, Match, Event } from '../services/match.service';
+
+@Component({
+  selector: 'app-match-detail',
+  standalone: true,
+  templateUrl: './match-detail.component.html',
+  styleUrls: ['./match-detail.component.css'],
+  imports: [CommonModule]
+})
+export class MatchDetailComponent implements OnInit {
+  match: Match | null = null;
+  loading = true;
+  error: string | null = null;
+
+  constructor(
+    private route: ActivatedRoute,
+    private matchService: MatchService
+  ) {}
+
+  ngOnInit() {
+    this.loadMatch();
+  }
+
+  private loadMatch() {
+    this.loading = true;
+    this.error = null;
+
+    this.matchService.getMatch().subscribe({
+      next: (match) => {
+        this.match = match;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = err.message || 'Unable to load match data. Please try again later.';
+        this.loading = false;
+        console.error('Error loading match:', err);
+      }
+    });
+  }
+
+  getPlayerName(playerId: number): string {
+    if (!this.match) return '';
+    const player = this.match.players.find(p => p.id === playerId);
+    return player ? player.name : 'Unknown';
+  }
+
+  getEventIcon(type: string): string {
+    switch (type.toUpperCase()) {
+      case 'GOAL': return '⚽';
+      case 'SHOT': return '🎯';
+      case 'TACKLE': return '👟';
+      default: return '•';
+    }
+  }
+
+  getTeamEvents(team: string, type: string): Event[] {
+    if (!this.match) return [];
+    const teamPlayers = this.match.players.filter(p => p.team === team).map(p => p.id);
+    return this.match.events.filter(e => 
+      teamPlayers.includes(e.playerId) && e.type.toUpperCase() === type.toUpperCase()
+    );
+  }
+}

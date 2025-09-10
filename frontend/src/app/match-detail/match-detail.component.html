@@ -1,0 +1,50 @@
+<![CDATA[<div class="match-container">
+  <div *ngIf="loading" class="loading">
+    Loading match data...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && match" class="match-content">
+    <div class="match-header">
+      <h2>{{ match?.homeTeam }} vs {{ match?.awayTeam }}</h2>
+      <p>Score: {{ match?.homeScore }} - {{ match?.awayScore }}</p>
+    </div>
+
+    <div class="teams-container">
+      <div class="team home">
+        <h3>{{ match?.homeTeam }}</h3>
+        <div class="players">
+          <ng-container *ngFor="let player of (match?.players | filter:'team':match?.homeTeam) as players">
+            <div class="player" *ngFor="let p of players">{{ p.name }} ({{ p.position }})</div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="team away">
+        <h3>{{ match?.awayTeam }}</h3>
+        <div class="players">
+          <ng-container *ngFor="let player of (match?.players | filter:'team':match?.awayTeam) as players">
+            <div class="player" *ngFor="let p of players">{{ p.name }} ({{ p.position }})</div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="events-container">
+      <h3>Match Events</h3>
+      <div class="events">
+        <ng-container *ngFor="let e of match?.events as events">
+          <div class="event">
+            {{ getEventIcon(e.type) }} 
+            {{ getPlayerName(e.playerId) }} - 
+            {{ e.type }} 
+            ({{ e.minute }}')
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>]]>

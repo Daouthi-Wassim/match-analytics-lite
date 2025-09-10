@@ -1,7 +1,13 @@
 com\matchanalytics\dto\PlayerStatsDTO.class
+com\matchanalytics\repository\MatchRepository.class
 com\matchanalytics\entity\Player.class
 com\matchanalytics\controllers\MatchController.class
 com\matchanalytics\MatchAnalyticsApplication.class
 com\matchanalytics\entity\Event.class
-com\matchanalytics\entity\Match.class
 com\matchanalytics\repository\PlayerRepository.class
+com\matchanalytics\dto\EventDTO.class
+com\matchanalytics\service\MatchService.class
+com\matchanalytics\config\WebConfig.class
+com\matchanalytics\dto\MatchDTO.class
+com\matchanalytics\entity\Match.class
+com\matchanalytics\repository\EventRepository.class

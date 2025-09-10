@@ -84,6 +84,10 @@ public class MatchService {
         Player player = playerRepository.findById(eventDTO.getPlayerId())
             .orElseThrow(() -> new RuntimeException("Player not found with ID: " + eventDTO.getPlayerId()));
 
+        // Find the match (using ID 1 as per requirements)
+        Match match = matchRepository.findById(1L)
+            .orElseThrow(() -> new RuntimeException("Match not found"));
+
         Event event = new Event();
         event.setType(eventDTO.getType().toUpperCase());
         event.setMinute(eventDTO.getMinute());
@@ -93,14 +97,6 @@ public class MatchService {
         event.setTimestamp(eventDTO.getTimestamp() != null ? eventDTO.getTimestamp() : LocalDateTime.now());
         event.setMeta(eventDTO.getMeta());
         event.setPlayerId(player.getId());
-        
-        // Find the player and match
-        Player player = playerRepository.findById(eventDTO.getPlayerId())
-            .orElseThrow(() -> new RuntimeException("Player not found"));
-        Match match = matchRepository.findById(1L) // For now, hardcode to match ID 1
-            .orElseThrow(() -> new RuntimeException("Match not found"));
-        
-        event.setPlayerId(eventDTO.getPlayerId());
         event.setMatch(match);
         
         // Update player stats based on event type

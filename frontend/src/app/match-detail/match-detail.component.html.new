@@ -1,0 +1,53 @@
+<div class="match-dashboard">
+  <div *ngIf="loading" class="loading-spinner">
+    Loading match data...
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && match">
+    <div class="match-header">
+      <div class="match-info">
+        <div class="match-info-item">
+          <span class="team-name">{{ match.homeTeam }}</span>
+          <span class="score">{{ match.homeScore }} - {{ match.awayScore }}</span>
+          <span class="team-name">{{ match.awayTeam }}</span>
+        </div>
+        <div class="match-info-item">
+          <span class="match-info-label">Date</span>
+          <span class="match-info-value">{{ match.date | date:'mediumDate' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-events">
+      <div class="team-events">
+        <h3>{{ match.homeTeam }} Events</h3>
+        <ul class="event-list">
+          @for (event of getTeamEvents(match.homeTeam, 'GOAL'); track event.id) {
+            <li class="event-item">
+              <span class="event-icon">{{ getEventIcon(event.type) }}</span>
+              <span class="event-minute">{{ event.minute }}'</span>
+              <span class="event-player">{{ getPlayerName(event.playerId) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="team-events">
+        <h3>{{ match.awayTeam }} Events</h3>
+        <ul class="event-list">
+          @for (event of getTeamEvents(match.awayTeam, 'GOAL'); track event.id) {
+            <li class="event-item">
+              <span class="event-icon">{{ getEventIcon(event.type) }}</span>
+              <span class="event-minute">{{ event.minute }}'</span>
+              <span class="event-player">{{ getPlayerName(event.playerId) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
